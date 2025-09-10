@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Share Location</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background: #f2f2f2;
+      font-family: Arial, sans-serif;
+    }
+    #shareBtn {
+      background-color: #25D366;
+      color: white;
+      border: none;
+      padding: 20px 40px;
+      font-size: 20px;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+      transition: background 0.3s, transform 0.2s;
+    }
+    #shareBtn:hover {
+      background-color: #128C7E;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+
+  <button id="shareBtn">📍 Share My Location</button>
+
+  <script>
+    const whatsappNumber = "919932836334"; // Replace with your number (country code, no +)
+
+    document.getElementById('shareBtn').addEventListener('click', () => {
+      if (!navigator.geolocation) {
+        alert("Geolocation is not supported by your device.");
+        return;
+      }
+
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          const lat = position.coords.latitude;
+          const lon = position.coords.longitude;
+          const mapsLink = `https://www.google.com/maps?q=${lat},${lon}`;
+          const message = encodeURIComponent(`My location: ${mapsLink}`);
+          const whatsappURL = `https://wa.me/${whatsappNumber}?text=${message}`;
+          window.location.href = whatsappURL;
+        },
+        (error) => {
+          switch(error.code) {
+            case error.PERMISSION_DENIED:
+              alert("You denied location access.");
+              break;
+            case error.POSITION_UNAVAILABLE:
+              alert("Location unavailable.");
+              break;
+            case error.TIMEOUT:
+              alert("Request timed out.");
+              break;
+            default:
+              alert("An unknown error occurred.");
+          }
+        }
+      );
+    });
+  </script>
+
+</body>
+</html>
